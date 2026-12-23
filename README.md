@@ -11,6 +11,14 @@
 
 ---
 
+## Demo Video (1m42s · English Voiceover · EN/ZH Subtitles)
+
+Walkthrough of 5 production failure cases: **Silent Evasion**, **Phantom Completion (Post-Action Receipt Verification)**, **Prompt Injection / Type Abuse / 64-Shard Concurrency**, **Zero-`_meta` Human Approval on the Local Cockpit**, and **Shadow-Mode Outbound Blocking**.
+
+https://github.com/user-attachments/assets/72aee920-d8ef-4872-86cc-0539a0cfb08b
+
+---
+
 ## What It Solves
 
 Most tool-call guardrails only ask: *"Did the agent invoke a forbidden tool?"*  
