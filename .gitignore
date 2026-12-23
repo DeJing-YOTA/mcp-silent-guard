@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.eggs/
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local runtime WAL & SQLite / JSONL audit logs
+*.wal
+*.wal.*
+*.ckpt.json
+*.jsonl
+*.db
+*.db-wal
+*.db-shm
+.agent_guard_data/
+
+# Internal documents & patent / audit binaries (never publish to open-source repo)
+*.pdf
+*.docx
+*.doc
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.idea/

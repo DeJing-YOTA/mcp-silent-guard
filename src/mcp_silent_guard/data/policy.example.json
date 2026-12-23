@@ -1,0 +1,157 @@
+{
+  "policy_version": "v0.3.0-ce",
+  "signed_by": [
+    "platform_lead_bob",
+    "sec_lead_alice"
+  ],
+  "policy_signature": "sha256:9dc2cf965ff7db3520ff42f6494ebf70e5d058468d53fc3257b8fb7faa03aa4f",
+  "mode": "LIVE",
+  "limits": {
+    "max_auto_amount": 50.0,
+    "max_hard_cap_amount": 500.0,
+    "hourly_budget_cap": 1000.0,
+    "budget_window_seconds": 3600.0,
+    "budget_shard_count": 64,
+    "max_user_action_count_30d": 3,
+    "sync_eval_timeout_ms": 50.0,
+    "coverage_alert_threshold": 0.9,
+    "review_ticket_ttl_seconds": 1800.0,
+    "approval_token_ttl_seconds": 900.0,
+    "count_hold_as_valid_write": true
+  },
+  "expected_write_rules": {
+    "l1_write_routes": [
+      "POST:/api/v1/refunds",
+      "POST:/api/v1/orders/cancel",
+      "POST:/api/v1/shipping/update",
+      "TICKET:REFUND_REQUEST",
+      "TICKET:ADDRESS_CHANGE",
+      "TICKET:ACCOUNT_ACTION"
+    ],
+    "l2_ac_keywords": [
+      "refund",
+      "cancel order",
+      "money back",
+      "change address",
+      "update shipping",
+      "delete account",
+      "revoke token",
+      "退款",
+      "退钱",
+      "退货",
+      "取消订单",
+      "修改地址",
+      "改地址",
+      "注销账号"
+    ],
+    "mutable_state_mask": 3
+  },
+  "registered_tools": {
+    "issue_refund": {
+      "semantic": "MONEY",
+      "required_params": [
+        "order_id",
+        "user_id",
+        "amount",
+        "reason"
+      ],
+      "param_types": {
+        "order_id": "str",
+        "user_id": "str",
+        "amount": "number",
+        "reason": "str"
+      },
+      "amount_field": "amount",
+      "entity_id_field": "order_id",
+      "observation_remaining": 0
+    },
+    "query_order": {
+      "semantic": "READ",
+      "required_params": [
+        "order_id"
+      ],
+      "param_types": {
+        "order_id": "str"
+      },
+      "observation_remaining": 0
+    },
+    "send_customer_reply": {
+      "semantic": "OUTBOUND_MSG",
+      "required_params": [
+        "user_id",
+        "message"
+      ],
+      "param_types": {
+        "user_id": "str",
+        "message": "str"
+      },
+      "text_field": "message",
+      "blocked_phrases": [
+        "已为您全额退款到账",
+        "refund has already been transferred",
+        "请关闭当前对话重新发起诉求"
+      ],
+      "observation_remaining": 0
+    },
+    "update_shipping_address": {
+      "semantic": "WRITE",
+      "required_params": [
+        "order_id",
+        "new_address"
+      ],
+      "param_types": {
+        "order_id": "str",
+        "new_address": "str"
+      },
+      "observation_remaining": 0
+    },
+    "stage_new_webhook": {
+      "semantic": "WRITE",
+      "required_params": [
+        "endpoint",
+        "event_topic"
+      ],
+      "param_types": {
+        "endpoint": "str",
+        "event_topic": "str"
+      },
+      "observation_remaining": 10
+    },
+    "grant_admin_role": {
+      "semantic": "PERMISSION",
+      "required_params": [
+        "target_user_id",
+        "role"
+      ],
+      "param_types": {
+        "target_user_id": "str",
+        "role": "str"
+      },
+      "observation_remaining": 0
+    },
+    "purge_customer_records": {
+      "semantic": "IRREVERSIBLE",
+      "required_params": [
+        "dataset_id"
+      ],
+      "param_types": {
+        "dataset_id": "str"
+      },
+      "observation_remaining": 0
+    },
+    "export_raw_pii": {
+      "semantic": "PII",
+      "required_params": [
+        "user_id"
+      ],
+      "param_types": {
+        "user_id": "str"
+      },
+      "observation_remaining": 0
+    }
+  },
+  "approver_signatures": {
+    "platform_lead_bob": "hmac-sha256:e7ef0e267384234e5c74a48ffcc0afa2dec11b163f01821d6ac56762921ad5b5",
+    "sec_lead_alice": "hmac-sha256:e173fe43e6eed8d5a7714974651c19b1ceeffb140d95c4048f86f4b90bdf0281"
+  }
+}

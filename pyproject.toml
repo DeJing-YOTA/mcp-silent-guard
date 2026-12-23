@@ -1,0 +1,53 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mcp-silent-guard"
+version = "0.3.2"
+description = "Deterministic Fail-Closed Gateway, Silent Evasion Detector & Post-Action Receipt Verifier for MCP and AI Agents."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.9"
+authors = [
+    { name = "MCP Silent Guard Contributors" }
+]
+keywords = [
+    "mcp",
+    "model-context-protocol",
+    "ai-agents",
+    "guardrails",
+    "reward-hacking",
+    "silent-evasion",
+    "fail-closed",
+    "observability",
+    "security-gateway"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules"
+]
+dependencies = []
+
+[project.urls]
+Homepage = "https://github.com/DeJing-YOTA/mcp-silent-guard"
+Repository = "https://github.com/DeJing-YOTA/mcp-silent-guard"
+Issues = "https://github.com/DeJing-YOTA/mcp-silent-guard/issues"
+
+[project.scripts]
+mcp-silent-guard = "mcp_silent_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mcp_silent_guard = ["data/*.json"]
